@@ -1,0 +1,3 @@
+- [홈](https://github.com/codestates/book-log/wiki)
+- 팀
+  - [Team Rule](https://github.com/codestates/book-log/wiki/%ED%8C%80%EA%B7%9C%EC%B9%99)
