@@ -514,7 +514,7 @@ PATCH /book/edit
 
 ## Remove review
 
-POST /book/:review_id
+POST /book/remove/:review_id
 
 ### Responses
 
