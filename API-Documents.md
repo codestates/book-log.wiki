@@ -456,7 +456,7 @@ POST /book/new
     | publisher | string | 출판사 |
     | url | string |  도서 상세 |
     | review | string | 감상 본문 |
-    | page | int | 감상 작성할 페이지 |
+    | page | string | 감상 작성할 페이지 |
 
 ### Responses
 
