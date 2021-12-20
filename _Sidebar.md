@@ -7,3 +7,4 @@
   - [DB Scheme](https://github.com/codestates/book-log/wiki/DB-Scheme)
   - [Flow Chart](https://github.com/codestates/book-log/wiki/Flow-Chart)
   - [Wireframe](https://github.com/codestates/book-log/wiki/Wireframe)
+  - [Prototype](https://github.com/codestates/book-log/wiki/Prototype)
