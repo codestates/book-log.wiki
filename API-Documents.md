@@ -1,8 +1,8 @@
 # User
 
-## Login
+## Login general
 
-POST /user/login
+POST /user/login/general
 
 ### parameters
 
@@ -25,7 +25,58 @@ POST /user/login
     {
         "message": "OK",
     		"data": {
-    			"accessToken": "djklsnlKFNLDdfh"
+    			"user_id":1,
+    			"username":"name",
+    			"email":"user@book.com"
+    		} 
+    }
+    ```
+    
+- 401
+    
+    ```json
+    {
+    	"message": "Invalid user or Wrong password"
+    }
+    ```
+    
+- 500
+    
+    ```json
+    {
+    	"message": "Server Error"
+    }
+    ```
+    
+
+## Login social
+
+POST /user/login/social
+
+### parameters
+
+- Body
+    
+    
+    | email | string | 사용자 이메일 |
+    | --- | --- | --- |
+    | social | string | 사용자 소셜 종류 |
+
+### response
+
+| 200 | 로그인 성공 |
+| --- | --- |
+| 401 | 로그인 실패 |
+| 500 | 에러 |
+- 200
+    
+    ```json
+    {
+        "message": "OK",
+    		"data": {
+    			"user_id":1,
+    			"username":"name",
+    			"email":"user@book.com"
     		} 
     }
     ```
@@ -73,9 +124,9 @@ POST /user/logout
     ```
     
 
-## signup
+## signup general
 
-POST /user/signup
+POST /user/signup/general
 
 ### Parameters
 
@@ -86,6 +137,55 @@ POST /user/signup
     | --- | --- | --- |
     | username | string | 사용자 닉네임 |
     | password | stirng | 사용자 비밀번호 |
+
+### Responses
+
+- 201
+    
+    ```json
+    {
+    	"data":{
+    		"userInfo":{
+    	    "id":PK,
+    	    "username":"username",
+    	    "email":"email",
+    	    "created_at":"created time"
+    		}
+    	},
+    	"message":"Created"
+    }
+    ```
+    
+- 409
+    
+    ```json
+    {
+    	"message": "Conflict",
+    }
+    ```
+    
+- 500
+    
+    ```json
+    {
+    	"message": "Server Error"
+    }
+    ```
+    
+
+## signup social
+
+POST /user/signup/social
+
+### Parameters
+
+- Body
+    
+    
+    | email | string | 사용자 이메일 |
+    | --- | --- | --- |
+    | username | string | 사용자 닉네임 |
+    | social | stirng | 사용자 소셜 종류 |
 
 ### Responses
 
@@ -279,6 +379,39 @@ POST /user/email/check
     ```
     
 
+## Social Check
+
+POST /user/social/check
+
+### Parameters
+
+### Responses
+
+- 200
+    
+    ```json
+    {
+    	"message": "OK"
+    }
+    ```
+    
+- 403
+    
+    ```json
+    {
+    	"message": "Social"
+    }
+    ```
+    
+- 500
+    
+    ```json
+    {
+    	"message": "General"
+    }
+    ```
+    
+
 # book
 
 ## Book list
@@ -295,6 +428,7 @@ GET /book
     	"data":{
     		"book_list":[
     			{
+    				"book_id":"12",
     				"title":"미움받을 용기",
     				"thumbnail":"https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1467038",
     				"contents":"뭐라뭐라 이런 책이다",
@@ -304,6 +438,7 @@ GET /book
     				"url":"https://search.daum.net/search?w=bookpage&bookId=1467038&q=%EB%AF%B8%EC%9B%80%EB%B0%9B%EC%9D%84+%EC%9A%A9%EA%B8%B0"
     			},
     			{
+    				"book_id":"1",
     				"title":"가스펠의 천국 여행기2",
     				"thumbnail":"https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1467039",
     				"contents":"뭐라뭐라 이런 책이다",
@@ -313,6 +448,7 @@ GET /book
     				"url":"https://search.daum.net/search?w=bookpage&bookId=1467038&q=%EB%AF%B8%EC%9B%80%EB%B0%9B%EC%9D%84+%EC%9A%A9%EA%B8%B0"
     			},
     			{
+    				"book_id":"123",
     				"title":"미움받을 용기3",
     				"thumbnail":"https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1467038",
     				"contents":"뭐라뭐라 이런 책이다",
@@ -322,6 +458,7 @@ GET /book
     				"url":"https://search.daum.net/search?w=bookpage&bookId=1467038&q=%EB%AF%B8%EC%9B%80%EB%B0%9B%EC%9D%84+%EC%9A%A9%EA%B8%B0"
     			},
     			{
+    				"book_id":"134",
     				"title":"미움받을 용기3",
     				"thumbnail":"https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1467038",
     				"contents":"뭐라뭐라 이런 책이다",
@@ -331,6 +468,7 @@ GET /book
     				"url":"https://search.daum.net/search?w=bookpage&bookId=1467038&q=%EB%AF%B8%EC%9B%80%EB%B0%9B%EC%9D%84+%EC%9A%A9%EA%B8%B0"
     			},
     			{
+    				"book_id":"165",
     				"title":"미움받을 용기3",
     				"thumbnail":"https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1467038",
     				"contents":"뭐라뭐라 이런 책이다",
@@ -340,6 +478,7 @@ GET /book
     				"url":"https://search.daum.net/search?w=bookpage&bookId=1467038&q=%EB%AF%B8%EC%9B%80%EB%B0%9B%EC%9D%84+%EC%9A%A9%EA%B8%B0"
     			},
     			{
+    				"book_id":"76",
     				"title":"미움받을 용기3",
     				"thumbnail":"https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1467038",
     				"contents":"뭐라뭐라 이런 책이다",
@@ -452,11 +591,12 @@ POST /book/new
     | contents | string | 책 소개 |
     | isbn | string | isbn |
     | thumbnail | string | 책 표지 |
+    | author | string | 저자 이름 |
     | published_at | string | 출판일 |
     | publisher | string | 출판사 |
     | url | string |  도서 상세 |
     | review | string | 감상 본문 |
-    | page | string | 감상 작성할 페이지 |
+    | page | int | 감상 작성할 페이지 |
 
 ### Responses
 
@@ -466,7 +606,8 @@ POST /book/new
     {
     	"message":"OK",
     	"data":{
-    		"book_id":"234"
+    		"book_id":234,
+    		"review_id":34
     	}
     }
     ```
@@ -500,6 +641,9 @@ PATCH /book/edit
     ```json
     {
     	"message":"OK",
+    	"data": {
+    		"review_id":3
+    	}
     }
     ```
     
